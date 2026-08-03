@@ -1,0 +1,61 @@
+name: Caution block integrity
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  caution-block:
+    name: Every Markdown file starts with the standard caution block
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check every .md begins with the caution block
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          EXPECTED_LINE1='> [!CAUTION]'
+          EXPECTED_LINE2='> This is a private working repository for collaboratively developing the next version of the vouching guidance. It is not a statement of government policy and must not be relied on as such. Nothing here is published until it has been through OfDIA's internal checks and publication process. For the guidance currently in force, see [How to create a vouch as evidence of someone’s identity (1.0) on GOV.UK](https://www.gov.uk/government/publications/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0-pre-release).'
+
+          fail=0
+          while IFS= read -r -d '' f; do
+            # Skip anything under .github/ — tooling, not workspace content.
+            case "$f" in
+              ./.github/*) continue ;;
+            esac
+
+            line1=$(sed -n '1p' "$f")
+            line2=$(sed -n '2p' "$f")
+            line3=$(sed -n '3p' "$f")
+
+            if [ "$line1" != "$EXPECTED_LINE1" ] || [ "$line2" != "$EXPECTED_LINE2" ] || [ -n "$line3" ]; then
+              echo "::error file=$f::Missing or malformed caution block"
+              echo "  expected line 1: $EXPECTED_LINE1"
+              echo "  expected line 2: $EXPECTED_LINE2"
+              echo "  expected line 3: (empty)"
+              echo "  got line 1: $line1"
+              echo "  got line 2: $line2"
+              echo "  got line 3: $line3"
+              fail=1
+            fi
+          done < <(find . -type f -name "*.md" -print0)
+
+          if [ "$fail" -ne 0 ]; then
+            echo ""
+            echo "One or more Markdown files are missing the required caution block."
+            echo "See CONTRIBUTING.md — every Markdown file must start with the caution block."
+            echo "Run: python supporting-material/scripts/update_caution_block.py"
+            exit 1
+          fi
+          echo "All Markdown files carry the caution block."

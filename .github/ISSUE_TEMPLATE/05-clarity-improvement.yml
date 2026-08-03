@@ -1,0 +1,39 @@
+name: Clarity improvement
+description: Something is accurate but hard to follow.
+title: "[clarity] "
+labels: ["clarity", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the meaning is right but the wording, ordering or structure makes it hard to follow.
+
+        The reference text reproduces published wording verbatim and is not edited for clarity here — but the issue is still worth raising, because Echo is the chance to fix it.
+  - type: input
+    id: file
+    attributes:
+      label: File
+      placeholder: vouching-1.0/part-2/04-who-can-vouch-for-someones-identity.md
+    validations:
+      required: true
+  - type: input
+    id: paragraph
+    attributes:
+      label: Paragraph
+      placeholder: "4.2.a"
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard to follow, and for whom?
+      description: Say who struggles with it and why. "It's confusing" is hard to act on.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      render: markdown
+    validations:
+      required: false

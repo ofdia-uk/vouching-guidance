@@ -1,0 +1,84 @@
+name: Evidence
+description: Offer evidence, research or a standard that should inform the Echo work.
+title: "[evidence] "
+labels: ["evidence", "echo", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Evidence is the most valuable thing this repository can receive.
+
+        A small sample honestly described is useful. A confident claim with no provenance is not.
+
+        **Do not include personal data or anything identifying an individual.** Aggregate, describe the cohort, or anonymise. See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Development area it relates to
+      options:
+        - 00 — Scope, status and cross-cutting questions
+        - 01 — What a vouch is
+        - 02 — Using a vouch in the GPG 45 checks
+        - 03 — Creating a vouch
+        - 04 — Who can vouch
+        - 05 — Storing vouch outcomes
+        - 06 — Sharing vouch outcomes
+        - 07 — Accepting vouch outcomes
+        - 08 — Positions of authority
+        - Cuts across several / not sure
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Title and publisher, or "our own operational data" if unpublished.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, publication date, or period covered
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link, if public
+    validations:
+      required: false
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of evidence
+      options:
+        - Standard or specification
+        - Government guidance
+        - Peer-reviewed research
+        - User research or lived experience
+        - Operational data from a live service
+        - Sector or frontline experience
+        - Comparable scheme elsewhere
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: What it shows, and which question it helps answer
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limitations
+      description: Sample size, scope, age, selection effects, conflicts of interest — anything a reader should weigh it against. Saying "this is one organisation's experience" is a strength, not a weakness.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: This contains no personal data and no commercial confidences.
+          required: true

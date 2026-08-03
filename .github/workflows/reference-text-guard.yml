@@ -1,0 +1,42 @@
+name: Reference text guard
+
+on:
+  pull_request:
+    paths:
+      - "vouching-1.0/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  guard:
+    name: Flag changes to the reference text
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment on the pull request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              '### This pull request changes the reference text',
+              '',
+              'Files under `vouching-1.0/` reproduce the published GOV.UK wording verbatim.',
+              'They are changed only to correct a transcription error against GOV.UK.',
+              '',
+              'Before this can be merged, the description must:',
+              '',
+              '- quote the GOV.UK text and the current repository text side by side; and',
+              '- link the GOV.UK anchor so a reviewer can check it in one click.',
+              '',
+              'Two maintainer approvals are required. See CONTRIBUTING.md and ARCHITECTURE.md.',
+              '',
+              'If you meant to propose a change to the guidance itself, this is the wrong folder —',
+              'proposals belong in `echo-development/`.'
+            ].join('\n');
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            });

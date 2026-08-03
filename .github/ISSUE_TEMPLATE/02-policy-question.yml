@@ -1,0 +1,60 @@
+name: Policy question
+description: An open question about what the guidance should say.
+title: "[policy] "
+labels: ["policy", "echo", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this to raise a question the Echo work should answer. This is the template we most want you to use.
+
+        Raising a question is a complete contribution. You do not need a proposed answer.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Development area
+      options:
+        - 00 — Scope, status and cross-cutting questions
+        - 01 — What a vouch is
+        - 02 — Using a vouch in the GPG 45 checks
+        - 03 — Creating a vouch
+        - 04 — Who can vouch
+        - 05 — Storing vouch outcomes
+        - 06 — Sharing vouch outcomes
+        - 07 — Accepting vouch outcomes
+        - 08 — Positions of authority
+        - Cuts across several / not sure
+    validations:
+      required: true
+  - type: input
+    id: paragraph
+    attributes:
+      label: Related paragraph in the 1.0 text
+      placeholder: "4.2.a"
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: Phrase it so it can be answered. "Should X be a requirement or a recommendation?" is answerable; "thoughts on X?" is not.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What goes wrong if this is left as it is? Who is affected, and how many of them?
+    validations:
+      required: true
+  - type: dropdown
+    id: home
+    attributes:
+      label: Where do you think the answer belongs?
+      options:
+        - This guidance itself
+        - The trust framework baseline
+        - Other supporting guidance
+        - Not sure
+    validations:
+      required: false
