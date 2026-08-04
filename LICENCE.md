@@ -1,15 +1,13 @@
 > [!CAUTION]
-> This is a private working repository for collaboratively developing the next version of the vouching guidance. It is not a statement of government policy and must not be relied on as such. Nothing here is published until it has been through OfDIA's internal checks and publication process. For the guidance currently in force, see [How to create a vouch as evidence of someone’s identity (1.0) on GOV.UK](https://www.gov.uk/government/publications/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0-pre-release).
+> This is a working draft, not government policy, and must not be relied on as such. The guidance currently in force is [How to create a vouch as evidence of someone’s identity (1.0) on GOV.UK](https://www.gov.uk/government/publications/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0-pre-release).
 
 # Licence
 
-Following the [GDS Way licensing manual](https://gds-way.digital.cabinet-office.gov.uk/manuals/licensing.html), this repository is dual-licensed.
+Dual-licensed following the [GDS Way licensing manual](https://gds-way.digital.cabinet-office.gov.uk/manuals/licensing.html).
 
-## Documentation: Open Government Licence v3.0
+## Text: Open Government Licence v3.0
 
-All documentation and content in this repository, including the reproduced publication text in [`vouching-1.0/`](vouching-1.0/README.md), is © Crown copyright and licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
-
-The original publication carries the same licence:
+The draft text is © Crown copyright and licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), as is the publication it started from:
 
 > © Crown copyright 2026
 >
@@ -17,14 +15,13 @@ The original publication carries the same licence:
 >
 > Where we have identified any third party copyright information you will need to obtain permission from the copyright holders concerned.
 
-Source publication: [How to create a vouch as evidence of someone’s identity](https://www.gov.uk/government/publications/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0-pre-release)
+Source: [How to create a vouch as evidence of someone’s identity](https://www.gov.uk/government/publications/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0-pre-release), updated 6 March 2026.
 
-> [!NOTE]
-> The licence permits reuse. It does not make anything in this repository a statement of government policy, and this repository is private regardless — see [`STAKEHOLDERS.md`](STAKEHOLDERS.md).
+The licence permits reuse. It doesn't make this draft a statement of government policy.
 
-## Code: MIT License
+## Scripts: MIT License
 
-Scripts and configuration in `supporting-material/scripts/` and `.github/` are licensed under the MIT License.
+Anything under `supporting-material/scripts/` and `.github/`.
 
 ```
 Copyright (c) 2026 Crown copyright
@@ -50,11 +47,11 @@ SOFTWARE.
 
 ## Contributions
 
-By contributing, you agree that your contribution may be licensed under the terms above, and that it may inform a publication on GOV.UK. Contributions remain attributed in the Git history.
+By contributing you agree your contribution may be licensed as above and may inform a future publication. Contributions stay attributed in the history.
 
 ## Third-party material
 
-Standards referenced in the text (ISO, CEN, FIDO, W3C, NCSC and others) are the property of their respective owners. This repository links to them and does not reproduce them.
+Standards referenced in the text (ISO, CEN, FIDO, W3C, NCSC and others) belong to their owners. This repository links to them and doesn't reproduce them.
 
 ---
 

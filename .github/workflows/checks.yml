@@ -1,0 +1,64 @@
+name: Checks
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  caution-block:
+    name: Caution block present on every page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          EXPECTED_LINE1='> [!CAUTION]'
+          EXPECTED_LINE2='> This is a working draft, not government policy, and must not be relied on as such. The guidance currently in force is [How to create a vouch as evidence of someone’s identity (1.0) on GOV.UK](https://www.gov.uk/government/publications/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0-pre-release).'
+
+          fail=0
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              ./.github/*) continue ;;
+            esac
+            line1=$(sed -n '1p' "$f")
+            line2=$(sed -n '2p' "$f")
+            line3=$(sed -n '3p' "$f")
+            if [ "$line1" != "$EXPECTED_LINE1" ] || [ "$line2" != "$EXPECTED_LINE2" ] || [ -n "$line3" ]; then
+              echo "::error file=$f::Missing or malformed caution block"
+              echo "  This file should start with:"
+              echo "    1: $EXPECTED_LINE1"
+              echo "    2: $EXPECTED_LINE2"
+              echo "    3: (blank)"
+              fail=1
+            fi
+          done < <(find . -type f -name "*.md" -print0)
+
+          if [ "$fail" -ne 0 ]; then
+            echo ""
+            echo "Copy the block back from any other file, or run:"
+            echo "  python supporting-material/scripts/update_caution_block.py"
+            exit 1
+          fi
+          echo "All pages carry the caution block."
+
+  links:
+    name: Links point at files that exist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python supporting-material/scripts/check_links.py

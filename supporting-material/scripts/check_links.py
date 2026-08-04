@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 """
-check_links.py
+Check that every link to another file in this repository points at something
+that exists. External links are not checked.
 
-Check that every relative Markdown link in the repository resolves to a file
-that exists. External links (http, https, mailto) are not checked.
-
-Run from anywhere in the repo:
     python supporting-material/scripts/check_links.py
 
-Exits 1 if any link is broken, so it can be used in CI.
+Exits 1 if anything is broken, so it can run in CI.
 """
 
 import re
@@ -16,40 +13,33 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 EXTERNAL = ("http://", "https://", "mailto:", "#")
 
 
 def check_file(path: Path) -> list:
     problems = []
-    text = path.read_text(encoding="utf-8")
-    for match in LINK_RE.finditer(text):
+    for match in LINK_RE.finditer(path.read_text(encoding="utf-8")):
         target = match.group(1).strip()
         if target.startswith(EXTERNAL) or not target:
             continue
-        # Drop any anchor fragment before resolving the path.
         file_part = target.split("#", 1)[0]
         if not file_part:
             continue
-        resolved = (path.parent / file_part).resolve()
-        if not resolved.exists():
-            rel = path.relative_to(ROOT).as_posix()
-            problems.append(f"{rel}: broken link -> {target}")
+        if not (path.parent / file_part).resolve().exists():
+            problems.append(f"{path.relative_to(ROOT).as_posix()}: broken link -> {target}")
     return problems
 
 
 def main() -> None:
-    all_problems = []
+    problems = []
     for path in sorted(ROOT.rglob("*.md")):
-        all_problems.extend(check_file(path))
-
-    if all_problems:
-        for p in all_problems:
+        problems.extend(check_file(path))
+    if problems:
+        for p in problems:
             print(f"::error::{p}")
-        print(f"\n{len(all_problems)} broken link(s) found.")
+        print(f"\n{len(problems)} broken link(s) found.")
         sys.exit(1)
-
     print("All relative links resolve.")
 
 

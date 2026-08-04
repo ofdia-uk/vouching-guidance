@@ -1,14 +1,11 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Discussion
-    url: https://github.com/ofdia-at-dsit/vouching-echo-development/discussions
-    about: For open-ended questions, introductions, or thinking that isn't yet a specific point.
   - name: The guidance currently in force
     url: https://www.gov.uk/government/publications/how-to-create-a-vouch-as-evidence-of-someones-identity-1-0
-    about: The version in force lives on GOV.UK. Nothing in this repository is published guidance.
-  - name: How this reaches GOV.UK
-    url: https://github.com/ofdia-at-dsit/vouching-echo-development/blob/main/PUBLICATION-ROUTE.md
-    about: What a merge does and does not mean, and the stages between here and publication.
-  - name: Security or personal data concern
+    about: This repository is a draft. The version in force, and the only one to rely on, is on GOV.UK.
+  - name: Discussion
+    url: https://github.com/ofdia-at-dsit/vouching-echo-development/discussions
+    about: For open-ended questions, or anything not yet a specific point.
+  - name: Personal data or security concern
     url: https://github.com/ofdia-at-dsit/vouching-echo-development/blob/main/SECURITY.md
-    about: Please do not raise these in public. See SECURITY.md for how to report them privately.
+    about: Please do not raise these in public.

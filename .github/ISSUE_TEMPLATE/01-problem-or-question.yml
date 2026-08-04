@@ -1,0 +1,63 @@
+name: A problem or a question
+description: Something is unclear, unworkable, ambiguous, or missing.
+title: "[problem] "
+labels: ["triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The main template. Use it for anything from a typo to a requirement that cannot be assessed.
+
+        You do not need a solution — "I don't know how to fix this, but here's what's wrong" is a complete contribution.
+  - type: input
+    id: file
+    attributes:
+      label: Which file?
+      placeholder: vouching/part-2/04-who-can-vouch-for-someones-identity.md
+    validations:
+      required: true
+  - type: input
+    id: paragraph
+    attributes:
+      label: Which paragraph?
+      description: Use the number rather than describing it — numbers survive editing.
+      placeholder: "4.2.a"
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Ambiguous — different readers reach different conclusions
+        - Cannot be assessed consistently
+        - Disproportionate — the cost outweighs the risk
+        - Impossible to do as written
+        - Conflicts with another requirement or regulation
+        - Excludes people unnecessarily
+        - Something is missing
+        - Typo, formatting or a broken link
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: In your own words. Assume the reader has not spoken to you.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would resolve it?
+      description: Not necessarily the exact wording — just what would need to be true.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: This contains no personal data.
+          required: true
