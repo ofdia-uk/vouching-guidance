@@ -15,11 +15,11 @@ The working draft is in [vouching/](vouching/README.md). Each numbered section i
 
 [**Part 1: What a vouch is and how it is used**](vouching/part-1/README.md)
 - [1. What is a vouch?](vouching/part-1/01-what-is-a-vouch.md)
-- [2. How a vouch can help you check someone’s identity](vouching/part-1/02-how-a-vouch-can-help-you-check-someones-identity.md)
+- [2. How a vouch can help you check someone’s identity?](vouching/part-1/02-how-a-vouch-can-help-you-check-someones-identity.md)
 
 [**Part 2: Creating a vouch**](vouching/part-2/README.md)
 - [3. Creating a vouch](vouching/part-2/03-creating-a-vouch.md)
-- [4. Who can vouch for someone’s identity](vouching/part-2/04-who-can-vouch-for-someones-identity.md)
+- [4. Who can vouch for someone’s identity?](vouching/part-2/04-who-can-vouch-for-someones-identity.md)
 
 [**Part 3: Storing, sharing and accepting vouch outcomes**](vouching/part-3/README.md)
 - [5. Storing the outcome of a vouch](vouching/part-3/05-storing-the-outcome-of-a-vouch.md)
