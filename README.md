@@ -59,7 +59,7 @@ Evidence about who may be excluded, and how the requirements operate in practice
 
 | If you want to | What to do |
 | --- | --- |
-| Report a problem, ask a question or share evidence | Open an [issue](https://github.com/ofdia-at-dsit/vouching-echo-development/issues/new/choose) |
+| Report a problem, ask a question or share evidence | Open an [issue](https://github.com/ofdia-at-dsit/vouching-guidance/issues/new/choose) |
 | Comment on a specific sentence | Open the file, select the line number, then select **Reference in new issue** |
 | Suggest specific wording | Edit the file and open a pull request |
 
