@@ -35,7 +35,7 @@ You can also read [0. Version and certification validity notes](vouching/00-vers
 
 The first commit contains the published version 1.0 text and is tagged `published-1.0`.
 
-You can [compare published-1.0 with main](https://github.com/ofdia-at-dsit/vouching-echo-development/compare/published-1.0...main) to see all changes made to the working draft. To see changes to an individual file, open the file and select **History**.
+You can [compare published-1.0 with main](https://github.com/ofdia-at-dsit/vouching-guidance/compare/published-1.0...main) to see all changes made to the working draft. To see changes to an individual file, open the file and select **History**.
 
 The repository contains the working draft only. The published version remains available on GOV.UK.
 
