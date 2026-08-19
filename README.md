@@ -43,6 +43,8 @@ The repository contains the working draft only. The published version remains av
 
 Paragraph [1.d](vouching/part-1/01-what-is-a-vouch.md) explains that a vouch can help people who do not have photographic identity evidence, or whose identity cannot be confirmed using records held by public or private sector organisations.
 
+Evidence about who may be excluded, and how the requirements operate in practice, will help us assess whether the guidance strikes the right balance.
+
 We would welcome evidence about whether the guidance works for these users, including the effect of the following requirements:
 
 | Requirement | Issue to consider |
@@ -52,8 +54,6 @@ We would welcome evidence about whether the guidance works for these users, incl
 | [Live photograph of the vouchee required (3.j)](vouching/part-2/03-creating-a-vouch.md) | Whether access to a suitable device, connectivity or an appointment creates a barrier |
 | [Six-month acceptance window (7.d)](vouching/part-3/07-accepting-a-vouch-outcome-conducted-by-another-organisation-or-service.md) | Whether the acceptance period is appropriate for different circumstances |
 | [No fraud check available (2.5.a)](vouching/part-1/02-how-a-vouch-can-help-you-check-someones-identity.md) | Whether the need for a separate check creates additional barriers |
-
-Evidence about who may be excluded, and how the requirements operate in practice, will help us assess whether the guidance strikes the right balance.
 
 ## Give feedback
 
