@@ -47,13 +47,12 @@ Evidence about who may be excluded, and how the requirements operate in practice
 
 We would welcome evidence about whether the guidance works for these users, including the effect of the following requirements:
 
-| Requirement | Issue to consider |
-| --- | --- |
-| [Closed list of positions of authority (8.e, 8.f)](vouching/part-4/08-appendix-positions-of-authority.md) | Whether people who have limited contact with institutions are likely to know someone on the list |
-| [Family, partners and cohabitants excluded (4.2.a)](vouching/part-2/04-who-can-vouch-for-someones-identity.md) | Whether this prevents some people from identifying anyone who can vouch for them |
-| [Live photograph of the vouchee required (3.j)](vouching/part-2/03-creating-a-vouch.md) | Whether access to a suitable device, connectivity or an appointment creates a barrier |
-| [Six-month acceptance window (7.d)](vouching/part-3/07-accepting-a-vouch-outcome-conducted-by-another-organisation-or-service.md) | Whether the acceptance period is appropriate for different circumstances |
-| [No fraud check available (2.5.a)](vouching/part-1/02-how-a-vouch-can-help-you-check-someones-identity.md) | Whether the need for a separate check creates additional barriers |
+1. **Positions of authority:** we use these requirements to provide a reason to trust the voucher, though we are aware the list is increasingly outdated, and would like to explore changing the list and exploring new methods to establish the requisite trust. How serious is the problem here, and what are your recommendations for changing the list or for alternative mechanisms to establish trust?
+2. **Binding:** associating a photo of the vouchee with the vouch (one form of binding) enables reuse, but if there are any vulnerabilities in the binding process, it risks creation of synthetic identities. Do you think our rules go far enough to prevent this and do you have proposals to improve them? Are there alternative binding methods we should consider?
+3. **Six-month acceptance window:** given the vouching process we've described still remains a low confidence process, and presents risks of synthetic identities, we've set a limit on how long the vouch can be shared for. Is this the right limit? Are there alternative / additional controls you'd suggest to prevent onward reuse of a synthetic identity?
+4. **Vouch outcome:** the artefact of a vouch has been described in this guidance for the first time. Is the description of a vouch outcome workable for your service, and are their missing or challenging fields amongst those we require?
+
+We are also exploring new guidance (either as part of this document or elsewhere) on vouching for attributes in addition to or instead of identities. We'd welcome any thoughts on where there are limitations in our current guidance in regard to attribute verification (e.g. the DOB on the vouch outcome may not be trustworthy), what opportunities you think attribute vouching could present and any particular areas of this guidance that are problematic or useful in an attribute vouching context.
 
 ## Give feedback
 
